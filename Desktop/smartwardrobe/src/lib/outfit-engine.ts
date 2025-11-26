@@ -2,6 +2,42 @@ import { mockWardrobe } from './mock-wardrobe'
 import type { OutfitContext, Outfit, ClothingItem } from './types'
 
 /**
+ * Get next item for a specific category, excluding already rejected items
+ */
+export function getNextCategoryItem(
+  category: ClothingItem['category'],
+  context: OutfitContext,
+  excludeIds: string[] = []
+): ClothingItem {
+  const suitableItems = filterByContext(mockWardrobe, context)
+  const availableItems = suitableItems.filter(
+    item => item.category === category && !excludeIds.includes(item.id)
+  )
+
+  if (availableItems.length === 0) {
+    // Fallback: get any item from this category
+    const allItems = mockWardrobe.filter(item => item.category === category)
+    return allItems[Math.floor(Math.random() * allItems.length)]
+  }
+
+  return availableItems[Math.floor(Math.random() * availableItems.length)]
+}
+
+/**
+ * Generate items to swipe through individually (1 top, 1 bottom, 1 shoe)
+ * Used by the Swipe approach
+ */
+export function generateSwipeItems(context: OutfitContext): ClothingItem[] {
+  const suitableItems = filterByContext(mockWardrobe, context)
+  
+  const top = pickRandomItem(suitableItems, 'top')
+  const bottom = pickRandomItem(suitableItems, 'bottom')
+  const shoes = pickRandomItem(suitableItems, 'shoes')
+  
+  return [top, bottom, shoes]
+}
+
+/**
  * Generate outfits based on context
  * This is the CORE SHARED LOGIC used by all 5 approaches
  */
