@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, Search, Filter } from 'lucide-react'
+import { Search, Filter } from 'lucide-react'
 import { mockWardrobe } from '../../lib/mock-wardrobe'
 import BottomNav from './components/BottomNav'
 
 export default function WardrobeScreen() {
-  const navigate = useNavigate()
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
 
   const categories = [
@@ -33,19 +31,6 @@ export default function WardrobeScreen() {
           borderBottom: '1px solid #E2E8F0'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
-            <button
-              onClick={() => navigate(-1)}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                padding: '8px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center'
-              }}
-            >
-              <ArrowLeft size={24} color="#1E3A8A" />
-            </button>
             <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1E3A8A', flex: 1 }}>
               My Wardrobe
             </h1>
@@ -98,22 +83,23 @@ export default function WardrobeScreen() {
                 key={cat.value}
                 onClick={() => setSelectedCategory(cat.value)}
                 style={{
-                  padding: '10px 20px',
+                  padding: '10px 16px',  // Reduced horizontal padding from 20px to 16px
                   borderRadius: '20px',
                   border: 'none',
                   background: selectedCategory === cat.value ? '#3B82F6' : 'white',
                   color: selectedCategory === cat.value ? 'white' : '#64748B',
-                  fontSize: '14px',
+                  fontSize: '13px',  // Reduced from 14px to 13px
                   fontWeight: '600',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
                   whiteSpace: 'nowrap',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                  minWidth: 'fit-content'  // Add this
                 }}
               >
-                <span>{cat.icon}</span>
+                <span style={{ fontSize: '16px' }}>{cat.icon}</span>  {/* Slightly smaller emoji */}
                 {cat.label}
               </button>
             ))}

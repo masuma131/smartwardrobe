@@ -3,9 +3,9 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { generateOutfits, swapItem } from '../../lib/outfit-engine'
 import { trackEvent } from '../../lib/analytics'
 import type { Outfit, ClothingItem } from '../../lib/types'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Heart } from 'lucide-react'
 import BottomNav from './components/BottomNav'
-
+import { saveOutfit, isOutfitSaved } from '../../lib/saved-outfits'
 
 
 export default function OutfitScreen() {
@@ -16,6 +16,7 @@ export default function OutfitScreen() {
   const [outfits, setOutfits] = useState<Outfit[]>([])
   const [currentIndex, setCurrentIndex] = useState(0)
   const [startTime] = useState(Date.now())
+  const [isSaved, setIsSaved] = useState(false)
 
   useEffect(() => {
     if (!context) {
@@ -28,23 +29,51 @@ export default function OutfitScreen() {
     trackEvent('avatar', 'outfits_generated', { count: generated.length })
   }, [context, navigate])
 
+  // Check if current outfit is saved
+  useEffect(() => {
+    if (outfits.length > 0) {
+      setIsSaved(isOutfitSaved(outfits[currentIndex].id))
+    }
+  }, [currentIndex, outfits])
+
   const handleSwapItem = (itemToReplace: ClothingItem) => {
     const newOutfit = swapItem(outfits[currentIndex], itemToReplace)
     const updatedOutfits = [...outfits]
     updatedOutfits[currentIndex] = newOutfit
     setOutfits(updatedOutfits)
+    setIsSaved(false) // New outfit, no longer saved
     trackEvent('avatar', 'item_swapped', { itemId: itemToReplace.id })
+  }
+
+  const handleToggleSave = () => {
+    const currentOutfit = outfits[currentIndex]
+    
+    if (isSaved) {
+      // Don't implement unsave for now - just keep it saved
+      return
+    } else {
+      const success = saveOutfit(currentOutfit)
+      if (success) {
+        setIsSaved(true)
+        trackEvent('avatar', 'outfit_saved_to_collection', { outfitId: currentOutfit.id })
+      }
+    }
   }
 
   const handleSave = () => {
     const timeElapsed = Date.now() - startTime
+    const currentOutfit = outfits[currentIndex]
+    
+    // Save to collection
+    saveOutfit(currentOutfit)
+    
     trackEvent('avatar', 'outfit_saved', { 
-      outfitId: outfits[currentIndex].id,
+      outfitId: currentOutfit.id,
       timeElapsed 
     })
     navigate('/avatar/confirm', { 
       state: { 
-        outfit: outfits[currentIndex],
+        outfit: currentOutfit,
         timeElapsed 
       } 
     })
@@ -56,7 +85,11 @@ export default function OutfitScreen() {
     setCurrentIndex(0)
     trackEvent('avatar', 'outfits_regenerated', {})
   }
-  
+
+  const handleBack = () => {
+    trackEvent('avatar', 'back_to_context', {})
+    navigate('/avatar/context')
+  }
 
   if (outfits.length === 0) {
     return (
@@ -65,11 +98,6 @@ export default function OutfitScreen() {
       </div>
     )
   }
-
-const handleBack = () => {
-  trackEvent('avatar', 'back_to_context', {})
-  navigate('/avatar/context')
-}
 
   const currentOutfit = outfits[currentIndex]
   const topItem = currentOutfit.items.find(i => i.category === 'top')
@@ -80,25 +108,49 @@ const handleBack = () => {
   return (
     <div style={{ minHeight: '100vh', background: '#EFF6FF', padding: '16px', paddingBottom: '100px' }}>
       <div style={{ maxWidth: '500px', margin: '0 auto' }}>
-        {/* Back Button */}
-        <button
+        {/* Back Button and Save Heart */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px' }}>
+          <button
             onClick={handleBack}
             style={{
-                background: 'white',
-                border: '1px solid #E2E8F0',
-                padding: '10px',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                marginBottom: '16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
+              background: 'white',
+              border: '1px solid #E2E8F0',
+              padding: '10px',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
             }}
             onMouseOver={(e) => e.currentTarget.style.background = '#F8FAFC'}
             onMouseOut={(e) => e.currentTarget.style.background = 'white'}
-            >
+          >
             <ArrowLeft size={20} color="#475569" />
-        </button>
+          </button>
+
+          {/* Heart Save Button */}
+          <button
+            onClick={handleToggleSave}
+            style={{
+              background: 'white',
+              border: '1px solid #E2E8F0',
+              padding: '10px',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+            onMouseOver={(e) => e.currentTarget.style.background = '#F8FAFC'}
+            onMouseOut={(e) => e.currentTarget.style.background = 'white'}
+          >
+            <Heart 
+              size={20} 
+              color={isSaved ? '#EF4444' : '#475569'}
+              fill={isSaved ? '#EF4444' : 'none'}
+            />
+          </button>
+        </div>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1E3A8A', marginBottom: '8px' }}>

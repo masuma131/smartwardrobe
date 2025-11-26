@@ -1,12 +1,15 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { trackEvent } from '../../lib/analytics'
-import BottomNav from './components/BottomNav'
 
 export default function OnboardingScreen() {
   const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
 
-  const handleStart = () => {
-    trackEvent('avatar', 'onboarding_complete', {})
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault()
+    trackEvent('avatar', 'login_complete', {})
     navigate('/avatar/context')
   }
 
@@ -18,20 +21,19 @@ export default function OnboardingScreen() {
       flexDirection: 'column',
       alignItems: 'center', 
       justifyContent: 'center', 
-      padding: '16px',
-      position: 'relative'
+      padding: '16px'
     }}>
-      {/* App Logo/Icon */}
+      {/* App Logo */}
       <div style={{ 
-        width: '120px', 
-        height: '120px', 
+        width: '100px', 
+        height: '100px', 
         background: 'white', 
-        borderRadius: '30px', 
+        borderRadius: '25px', 
         display: 'flex', 
         alignItems: 'center', 
         justifyContent: 'center', 
-        fontSize: '64px',
-        marginBottom: '32px',
+        fontSize: '56px',
+        marginBottom: '24px',
         boxShadow: '0 10px 30px rgba(0,0,0,0.3)'
       }}>
         👔
@@ -39,62 +41,169 @@ export default function OnboardingScreen() {
 
       {/* App Name */}
       <h1 style={{ 
-        fontSize: '36px', 
+        fontSize: '32px', 
         fontWeight: 'bold', 
         color: 'white', 
-        marginBottom: '12px', 
+        marginBottom: '8px', 
         textAlign: 'center' 
       }}>
-        StylePick
+        Welcome to StylePick
       </h1>
 
-      {/* Tagline */}
+      {/* Subtitle */}
       <p style={{ 
-        fontSize: '18px', 
+        fontSize: '16px', 
         color: '#BFDBFE', 
-        marginBottom: '48px', 
+        marginBottom: '40px', 
         textAlign: 'center', 
         maxWidth: '300px'
       }}>
         Your personal outfit assistant
       </p>
 
-      {/* CTA Button */}
-      <button
-        onClick={handleStart}
-        style={{
+      {/* Login Form */}
+      <form 
+        onSubmit={handleLogin}
+        style={{ 
+          width: '100%', 
+          maxWidth: '400px',
           background: 'white',
-          color: '#1E3A8A',
-          padding: '18px 48px',
-          borderRadius: '12px',
-          fontSize: '18px',
-          fontWeight: 'bold',
-          border: 'none',
-          cursor: 'pointer',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-          marginBottom: '16px'
+          borderRadius: '16px',
+          padding: '32px',
+          boxShadow: '0 10px 40px rgba(0,0,0,0.2)'
         }}
-        onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
-        onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
       >
-        What Should I Wear Today? ✨
-      </button>
+        <h2 style={{ 
+          fontSize: '24px', 
+          fontWeight: 'bold', 
+          color: '#1E3A8A', 
+          marginBottom: '24px',
+          textAlign: 'center'
+        }}>
+          Sign In
+        </h2>
 
-      {/* Skip/Browse link */}
-      <button
-        onClick={handleStart}
-        style={{
-          background: 'transparent',
-          color: '#BFDBFE',
-          border: 'none',
-          fontSize: '14px',
-          cursor: 'pointer',
-          textDecoration: 'underline'
-        }}
-      >
-        Browse my wardrobe
-      </button>
-     <BottomNav />
+        {/* Email Input */}
+        <div style={{ marginBottom: '16px' }}>
+          <label style={{ 
+            display: 'block', 
+            fontSize: '14px', 
+            fontWeight: '600', 
+            color: '#475569', 
+            marginBottom: '8px' 
+          }}>
+            Email
+          </label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="your@email.com"
+            required
+            style={{
+              width: '100%',
+              padding: '12px 16px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              fontSize: '16px',
+              outline: 'none'
+            }}
+            onFocus={(e) => e.currentTarget.style.borderColor = '#3B82F6'}
+            onBlur={(e) => e.currentTarget.style.borderColor = '#E2E8F0'}
+          />
+        </div>
+
+        {/* Password Input */}
+        <div style={{ marginBottom: '24px' }}>
+          <label style={{ 
+            display: 'block', 
+            fontSize: '14px', 
+            fontWeight: '600', 
+            color: '#475569', 
+            marginBottom: '8px' 
+          }}>
+            Password
+          </label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+            required
+            style={{
+              width: '100%',
+              padding: '12px 16px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              fontSize: '16px',
+              outline: 'none'
+            }}
+            onFocus={(e) => e.currentTarget.style.borderColor = '#3B82F6'}
+            onBlur={(e) => e.currentTarget.style.borderColor = '#E2E8F0'}
+          />
+        </div>
+
+        {/* Login Button */}
+        <button
+          type="submit"
+          style={{
+            width: '100%',
+            background: '#3B82F6',
+            color: 'white',
+            padding: '14px',
+            borderRadius: '8px',
+            fontSize: '16px',
+            fontWeight: 'bold',
+            border: 'none',
+            cursor: 'pointer',
+            marginBottom: '16px'
+          }}
+          onMouseOver={(e) => e.currentTarget.style.background = '#2563EB'}
+          onMouseOut={(e) => e.currentTarget.style.background = '#3B82F6'}
+        >
+          Sign In
+        </button>
+
+        {/* Forgot Password */}
+        <div style={{ textAlign: 'center' }}>
+          <button
+            type="button"
+            style={{
+              background: 'transparent',
+              color: '#3B82F6',
+              border: 'none',
+              fontSize: '14px',
+              cursor: 'pointer',
+              textDecoration: 'underline'
+            }}
+          >
+            Forgot password?
+          </button>
+        </div>
+      </form>
+
+      {/* Sign Up Link */}
+      <p style={{ 
+        marginTop: '24px', 
+        color: '#BFDBFE', 
+        fontSize: '14px' 
+      }}>
+        Don't have an account?{' '}
+        <button
+          style={{
+            background: 'transparent',
+            color: 'white',
+            border: 'none',
+            fontSize: '14px',
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            textDecoration: 'underline'
+          }}
+          onClick={handleLogin}
+        >
+          Sign Up
+        </button>
+      </p>
     </div>
   )
 }

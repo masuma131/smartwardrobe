@@ -74,8 +74,3 @@ body {
 body {
   overscroll-behavior: none;
 }
-
-/* Full height root */
-#root {
-  min-height: 100vh;
-}

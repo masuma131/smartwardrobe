@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import AvatarApproach from './approaches/avatar'
 import SwipeApproach from './approaches/swipe'
 import CapsuleApproach from './approaches/capsule'
+import StatusBar from './components/StatusBar'
 
 function LandingPage() {
   const approaches = [
@@ -130,17 +131,11 @@ function LandingPage() {
 function App() {
   return (
     <BrowserRouter>
+      <StatusBar />
       <Routes>
-        {/* Landing page */}
         <Route path="/" element={<LandingPage />} />
-        
-        {/* Avatar Approach */}
         <Route path="/avatar/*" element={<AvatarApproach />} />
-        
-        {/* Swipe Approach */}
         <Route path="/swipe/*" element={<SwipeApproach />} />
-
-        {/* Capsule Approach */}
         <Route path="/capsule/*" element={<CapsuleApproach />} />
       </Routes>
     </BrowserRouter>

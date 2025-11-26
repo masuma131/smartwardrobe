@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, User, Settings, Bell, HelpCircle, LogOut, ChevronRight } from 'lucide-react'
+import { User, Settings, Bell, HelpCircle, LogOut, ChevronRight } from 'lucide-react'
 import BottomNav from './components/BottomNav'
 
 export default function ProfileScreen() {
@@ -25,24 +25,9 @@ export default function ProfileScreen() {
         <div style={{
           background: 'linear-gradient(to bottom, #3B82F6, #1E3A8A)',
           padding: '16px',
-          paddingBottom: '80px',
+          paddingBottom: '60px',
           position: 'relative'
         }}>
-          <button
-            onClick={() => navigate(-1)}
-            style={{
-              background: 'rgba(255,255,255,0.2)',
-              border: 'none',
-              padding: '8px',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              marginBottom: '24px'
-            }}
-          >
-            <ArrowLeft size={24} color="white" />
-          </button>
         </div>
 
         {/* Profile Card */}
@@ -50,7 +35,7 @@ export default function ProfileScreen() {
           background: 'white',
           borderRadius: '16px',
           padding: '24px',
-          margin: '-60px 16px 24px',
+          margin: '-10px 16px 24px',
           boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
         }}>
           {/* Avatar */}
