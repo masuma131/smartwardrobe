@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { generateOutfits, swapItem } from '../../lib/outfit-engine'
 import { trackEvent } from '../../lib/analytics'
 import type { Outfit, ClothingItem } from '../../lib/types'
-import { ArrowLeft, Heart } from 'lucide-react'
+import { ArrowLeft, Heart, RefreshCw } from 'lucide-react'
 import BottomNav from './components/BottomNav'
 import { saveOutfit, isOutfitSaved } from '../../lib/saved-outfits'
 
@@ -71,12 +71,12 @@ export default function OutfitScreen() {
       outfitId: currentOutfit.id,
       timeElapsed 
     })
-    navigate('/avatar/confirm', { 
-      state: { 
-        outfit: currentOutfit,
-        timeElapsed 
-      } 
-    })
+    // navigate('/avatar/confirm', { 
+    //   state: { 
+    //     outfit: currentOutfit,
+    //     timeElapsed 
+    //   } 
+    // })
   }
 
   const handleRegenerate = () => {
@@ -104,6 +104,92 @@ export default function OutfitScreen() {
   const bottomItem = currentOutfit.items.find(i => i.category === 'bottom')
   const shoesItem = currentOutfit.items.find(i => i.category === 'shoes')
   const outerwearItem = currentOutfit.items.find(i => i.category === 'outerwear')
+
+  // Reusable component for clothing item - centered with side button
+  const ClothingItemCard = ({ item, height = '200px' }: { item: ClothingItem, height?: string }) => (
+    <div style={{ 
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      position: 'relative'
+    }}>
+      {/* Item Image - Centered */}
+      <div style={{ 
+        width: '180px',
+        height,
+        background: '#F1F5F9',
+        borderRadius: '12px',
+        overflow: 'hidden',
+        border: '2px solid #3B82F6',
+        position: 'relative'
+      }}>
+        <img 
+          src={item.imageUrl}
+          alt={item.name}
+          style={{ 
+            width: '100%', 
+            height: '100%', 
+            objectFit: 'cover'
+          }}
+          onError={(e) => {
+            const target = e.target as HTMLImageElement
+            target.style.display = 'none'
+            const emoji = item.category === 'top' ? '👕' : 
+                         item.category === 'bottom' ? '👖' : 
+                         item.category === 'shoes' ? '👞' : '🧥'
+            target.parentElement!.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748B;font-size:48px;">${emoji}</div>`
+          }}
+        />
+        
+        {/* Category Badge */}
+        <div style={{
+          position: 'absolute',
+          top: '8px',
+          left: '8px',
+          background: '#3B82F6',
+          color: 'white',
+          padding: '4px 12px',
+          borderRadius: '12px',
+          fontSize: '11px',
+          fontWeight: 'bold',
+          textTransform: 'uppercase'
+        }}>
+          {item.category}
+        </div>
+      </div>
+
+      {/* Swap Button - Absolutely positioned to the right */}
+      <button
+        onClick={() => handleSwapItem(item)}
+        style={{
+          position: 'absolute',
+          right: '0',
+          background: 'white',
+          border: '2px solid #3B82F6',
+          borderRadius: '12px',
+          width: '48px',
+          height: '48px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+          boxShadow: '0 2px 8px rgba(59, 130, 246, 0.2)'
+        }}
+        onMouseOver={(e) => {
+          e.currentTarget.style.background = '#3B82F6'
+          const icon = e.currentTarget.querySelector('svg')
+          if (icon) (icon as SVGElement).style.color = 'white'
+        }}
+        onMouseOut={(e) => {
+          e.currentTarget.style.background = 'white'
+          const icon = e.currentTarget.querySelector('svg')
+          if (icon) (icon as SVGElement).style.color = '#3B82F6'
+        }}
+      >
+        <RefreshCw size={20} color="#3B82F6" />
+      </button>
+    </div>
+  )
 
   return (
     <div style={{ minHeight: '100vh', background: '#EFF6FF', padding: '16px', paddingBottom: '100px' }}>
@@ -151,6 +237,7 @@ export default function OutfitScreen() {
             />
           </button>
         </div>
+
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <h1 style={{ fontSize: '24px', fontWeight: 'bold', color: '#1E3A8A', marginBottom: '8px' }}>
@@ -186,225 +273,12 @@ export default function OutfitScreen() {
             </div>
           </div>
 
-          {/* Clothing Stack */}
+          {/* Clothing Stack - Centered with Side Buttons */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {/* Outerwear (if exists) */}
-            {outerwearItem && (
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ 
-                  width: '180px',
-                  height: '200px',
-                  margin: '0 auto',
-                  background: '#F1F5F9',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  border: '2px solid #3B82F6',
-                  position: 'relative'
-                }}>
-                  <img 
-                    src={outerwearItem.imageUrl}
-                    alt={outerwearItem.name}
-                    style={{ 
-                      width: '100%', 
-                      height: '100%', 
-                      objectFit: 'cover'
-                    }}
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement
-                      target.style.display = 'none'
-                      target.parentElement!.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748B;font-size:48px;">🧥</div>`
-                    }}
-                  />
-                  <div style={{
-                    position: 'absolute',
-                    top: '8px',
-                    right: '8px',
-                    background: '#3B82F6',
-                    color: 'white',
-                    padding: '4px 12px',
-                    borderRadius: '12px',
-                    fontSize: '12px',
-                    fontWeight: 'bold'
-                  }}>
-                    OUTERWEAR
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Top */}
-            {topItem && (
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ 
-                  width: '180px',
-                  height: '200px',
-                  margin: '0 auto',
-                  background: '#F1F5F9',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  border: '2px solid #3B82F6',
-                  position: 'relative'
-                }}>
-                  <img 
-                    src={topItem.imageUrl}
-                    alt={topItem.name}
-                    style={{ 
-                      width: '100%', 
-                      height: '100%', 
-                      objectFit: 'cover'
-                    }}
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement
-                      target.style.display = 'none'
-                      target.parentElement!.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748B;font-size:48px;">👕</div>`
-                    }}
-                  />
-                  <div style={{
-                    position: 'absolute',
-                    top: '8px',
-                    right: '8px',
-                    background: '#3B82F6',
-                    color: 'white',
-                    padding: '4px 12px',
-                    borderRadius: '12px',
-                    fontSize: '12px',
-                    fontWeight: 'bold'
-                  }}>
-                    TOP
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Bottom */}
-            {bottomItem && (
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ 
-                  width: '180px',
-                  height: '200px',
-                  margin: '0 auto',
-                  background: '#F1F5F9',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  border: '2px solid #3B82F6',
-                  position: 'relative'
-                }}>
-                  <img 
-                    src={bottomItem.imageUrl}
-                    alt={bottomItem.name}
-                    style={{ 
-                      width: '100%', 
-                      height: '100%', 
-                      objectFit: 'cover'
-                    }}
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement
-                      target.style.display = 'none'
-                      target.parentElement!.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748B;font-size:48px;">👖</div>`
-                    }}
-                  />
-                  <div style={{
-                    position: 'absolute',
-                    top: '8px',
-                    right: '8px',
-                    background: '#3B82F6',
-                    color: 'white',
-                    padding: '4px 12px',
-                    borderRadius: '12px',
-                    fontSize: '12px',
-                    fontWeight: 'bold'
-                  }}>
-                    BOTTOM
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Shoes */}
-            {shoesItem && (
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ 
-                  width: '180px',
-                  height: '180px',
-                  margin: '0 auto',
-                  background: '#F1F5F9',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  border: '2px solid #3B82F6',
-                  position: 'relative'
-                }}>
-                  <img 
-                    src={shoesItem.imageUrl}
-                    alt={shoesItem.name}
-                    style={{ 
-                      width: '100%', 
-                      height: '100%', 
-                      objectFit: 'cover'
-                    }}
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement
-                      target.style.display = 'none'
-                      target.parentElement!.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748B;font-size:48px;">👞</div>`
-                    }}
-                  />
-                  <div style={{
-                    position: 'absolute',
-                    top: '8px',
-                    right: '8px',
-                    background: '#3B82F6',
-                    color: 'white',
-                    padding: '4px 12px',
-                    borderRadius: '12px',
-                    fontSize: '12px',
-                    fontWeight: 'bold'
-                  }}>
-                    SHOES
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Item Details & Swap */}
-        <div style={{ background: 'white', borderRadius: '16px', padding: '20px', marginBottom: '16px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
-          <h3 style={{ fontSize: '16px', fontWeight: 'bold', marginBottom: '12px', color: '#1E40AF' }}>
-            Current Outfit
-          </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {currentOutfit.items.map((item) => (
-              <div 
-                key={item.id}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '12px',
-                  background: '#F8FAFC',
-                  borderRadius: '8px'
-                }}
-              >
-                <div>
-                  <p style={{ fontSize: '14px', fontWeight: '600', color: '#1E293B' }}>{item.name}</p>
-                  <p style={{ fontSize: '12px', color: '#64748B', textTransform: 'capitalize' }}>{item.category}</p>
-                </div>
-                <button
-                  onClick={() => handleSwapItem(item)}
-                  style={{
-                    background: '#3B82F6',
-                    color: 'white',
-                    border: 'none',
-                    padding: '8px 16px',
-                    borderRadius: '6px',
-                    fontSize: '14px',
-                    fontWeight: '600',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Swap
-                </button>
-              </div>
-            ))}
+            {outerwearItem && <ClothingItemCard item={outerwearItem} />}
+            {topItem && <ClothingItemCard item={topItem} />}
+            {bottomItem && <ClothingItemCard item={bottomItem} />}
+            {shoesItem && <ClothingItemCard item={shoesItem} height="180px" />}
           </div>
         </div>
 

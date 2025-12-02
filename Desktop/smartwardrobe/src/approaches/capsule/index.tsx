@@ -1,11 +1,24 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import OnboardingScreen from './OnboardingScreen'
+import CapsuleBuilderScreen from './CapsuleBuilderScreen'
+import WardrobeScreen from './WardrobeScreen'
+import SavedScreen from './SavedScreen'
+import ProfileScreen from './ProfileScreen'
+import CapsuleViewScreen from './CapsuleViewScreen'
+import OutfitsScreen from './OutfitScreen'
+
 
 export default function CapsuleApproach() {
   return (
     <Routes>
-      <Route index element={<div className="min-h-screen flex items-center justify-center">
-        <h1 className="text-2xl">Capsule Approach - Coming Soon</h1>
-      </div>} />
+      <Route index element={<Navigate to="onboarding" replace />} />
+      <Route path="onboarding" element={<OnboardingScreen />} />
+      <Route path="builder" element={<CapsuleBuilderScreen />} />
+      <Route path="wardrobe" element={<WardrobeScreen />} />
+      <Route path="saved" element={<SavedScreen />} />
+      <Route path="profile" element={<ProfileScreen />} />
+      <Route path="outfits" element={<OutfitsScreen />} />
+      <Route path="view" element={<CapsuleViewScreen />} />
     </Routes>
   )
 }

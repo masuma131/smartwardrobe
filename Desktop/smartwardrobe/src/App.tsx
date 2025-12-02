@@ -17,19 +17,19 @@ function LandingPage() {
 
     {
       name: 'Swipe-Based',
-      path: '/swipe',
+      path: '/swipe/onboarding',
       description: 'Browse outfits with intuitive swipe gestures',
       color: '#EC4899',
       icon: '👆',
-      status: 'coming-soon'
+      status: 'complete'
     },
     {
       name: 'Capsule Builder',
       path: '/capsule',
       description: 'Create versatile outfit combinations from curated sets',
-      color: '#EA580C',
+      color: '#10B981',
       icon: '🎒',
-      status: 'coming-soon'
+      status: 'complete'
     }
   ]
 
