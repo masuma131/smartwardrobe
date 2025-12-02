@@ -18,8 +18,7 @@ export default function WardrobeScreen() {
   const filteredItems = mockWardrobe.filter(item => item.category === selectedCategory)
 
   const handleAddItem = () => {
-    // TODO: Implement add item functionality
-    alert('Add item functionality coming soon!')
+    navigate('/swipe/add-clothing')
   }
 
   return (

@@ -6,6 +6,8 @@ import SavedScreen from './SavedScreen'
 import ProfileScreen from './ProfileScreen'
 import CapsuleViewScreen from './CapsuleViewScreen'
 import OutfitsScreen from './OutfitScreen'
+import AddClothingScreen from './AddClothingScreen'
+
 
 
 export default function CapsuleApproach() {
@@ -19,6 +21,8 @@ export default function CapsuleApproach() {
       <Route path="profile" element={<ProfileScreen />} />
       <Route path="outfits" element={<OutfitsScreen />} />
       <Route path="view" element={<CapsuleViewScreen />} />
+      <Route path="add-clothing" element={<AddClothingScreen />} />
+
     </Routes>
   )
 }

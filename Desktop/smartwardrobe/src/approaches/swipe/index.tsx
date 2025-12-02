@@ -6,6 +6,7 @@ import ConfirmScreen from './ConfirmScreen'
 import SavedScreen from './SavedScreen'
 import WardrobeScreen from './WardrobeScreen'
 import ProfileScreen from './ProfileScreen'
+import AddClothingScreen from './AddClothingScreen'
 
 export default function SwipeApproach() {
   return (
@@ -18,6 +19,7 @@ export default function SwipeApproach() {
       <Route path="saved" element={<SavedScreen />} />
       <Route path="wardrobe" element={<WardrobeScreen />} />
       <Route path="profile" element={<ProfileScreen />} />
+      <Route path="add-clothing" element={<AddClothingScreen />} />
     </Routes>
   )
 }

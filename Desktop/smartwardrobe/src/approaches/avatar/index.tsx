@@ -1,4 +1,3 @@
-//Main entry (router for this approach)
 import { Routes, Route, Navigate } from 'react-router-dom'
 import OnboardingScreen from './OnboardingScreen'
 import ContextScreen from './ContextScreen'
@@ -7,6 +6,7 @@ import ConfirmScreen from './ConfirmScreen'
 import SavedScreen from './SavedScreen'
 import WardrobeScreen from './WardrobeScreen'
 import ProfileScreen from './ProfileScreen'
+import AddClothingScreen from './AddClothingScreen'
 
 export default function AvatarApproach() {
     return (
@@ -19,6 +19,7 @@ export default function AvatarApproach() {
         <Route path="saved" element={<SavedScreen />} />
         <Route path="wardrobe" element={<WardrobeScreen />} />
         <Route path="profile" element={<ProfileScreen />} />
+        <Route path="add-clothing" element={<AddClothingScreen />} />
     </Routes>
   )
 }

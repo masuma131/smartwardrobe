@@ -52,7 +52,7 @@ export default function WardrobeScreen() {
           </div>
           
           <button
-            onClick={() => alert('Add item coming soon!')}
+            onClick={() => navigate('/capsule/add-clothing')}
             style={{
               background: 'linear-gradient(135deg, #10B981, #059669)',
               border: 'none',

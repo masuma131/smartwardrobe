@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Search, Filter } from 'lucide-react'
 import { mockWardrobe } from '../../lib/mock-wardrobe'
 import BottomNav from './components/BottomNav'
+import { useNavigate } from 'react-router-dom'
 
 export default function WardrobeScreen() {
+  const navigate = useNavigate()
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
 
   const categories = [
@@ -211,7 +213,7 @@ export default function WardrobeScreen() {
             alignItems: 'center',
             justifyContent: 'center'
           }}
-          onClick={() => {/* Add item functionality */}}
+          onClick={() => navigate('/avatar/add-clothing')}
         >
           +
         </button>
