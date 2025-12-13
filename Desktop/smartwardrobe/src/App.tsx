@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { Smartphone } from 'lucide-react'
 import AvatarApproach from './approaches/avatar'
 import SwipeApproach from './approaches/swipe'
 import CapsuleApproach from './approaches/capsule'
@@ -128,7 +130,118 @@ function LandingPage() {
   )
 }
 
+function MobileOnlyBlocker() {
+  return (
+    <div style={{
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '24px'
+    }}>
+      <div style={{
+        background: 'white',
+        borderRadius: '24px',
+        padding: '48px 32px',
+        maxWidth: '500px',
+        textAlign: 'center',
+        boxShadow: '0 20px 60px rgba(0,0,0,0.3)'
+      }}>
+        <div style={{
+          width: '100px',
+          height: '100px',
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          margin: '0 auto 32px'
+        }}>
+          <Smartphone size={48} color="white" strokeWidth={2} />
+        </div>
+
+        <h1 style={{
+          fontSize: '32px',
+          fontWeight: 'bold',
+          color: '#1F2937',
+          marginBottom: '16px'
+        }}>
+          Mobile View Required
+        </h1>
+
+        <p style={{
+          fontSize: '16px',
+          color: '#6B7280',
+          lineHeight: '1.6',
+          marginBottom: '32px'
+        }}>
+          This application is designed for mobile devices only. 
+          Please resize your browser window or use mobile device emulation.
+        </p>
+
+        <div style={{
+          background: '#F3F4F6',
+          borderRadius: '16px',
+          padding: '24px',
+          textAlign: 'left'
+        }}>
+          <p style={{
+            fontSize: '14px',
+            fontWeight: '700',
+            color: '#1F2937',
+            marginBottom: '12px'
+          }}>
+            💡 To view on desktop:
+          </p>
+          <ol style={{
+            fontSize: '14px',
+            color: '#6B7280',
+            lineHeight: '1.8',
+            paddingLeft: '20px'
+          }}>
+            <li>Open Chrome DevTools (F12 or Cmd+Option+I)</li>
+            <li>Click the device toggle button (Ctrl+Shift+M)</li>
+            <li>Select a mobile device (iPhone, Galaxy, etc.)</li>
+            <li>Refresh the page</li>
+            <li>Make sure to zoom out if you see zoomed in screen</li>
+          </ol>
+        </div>
+
+        <p style={{
+          fontSize: '12px',
+          color: '#9CA3AF',
+          marginTop: '24px'
+        }}>
+          Max width: 768px required
+        </p>
+      </div>
+    </div>
+  )
+}
+
 function App() {
+  const [isMobile, setIsMobile] = useState(true)
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768)
+    }
+
+    // Check on mount
+    checkMobile()
+
+    // Add resize listener
+    window.addEventListener('resize', checkMobile)
+
+    // Cleanup
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
+
+  if (!isMobile) {
+    return <MobileOnlyBlocker />
+  }
+
   return (
     <BrowserRouter>
       <StatusBar />

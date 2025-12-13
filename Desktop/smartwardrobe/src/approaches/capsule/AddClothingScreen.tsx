@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { X, ChevronLeft, ChevronRight, Image as ImageIcon, Tag, Sparkles } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight, Image as ImageIcon, Sparkles } from 'lucide-react'
 import { trackEvent } from '../../lib/analytics'
 
 export default function AddClothingScreen() {
@@ -74,13 +74,13 @@ export default function AddClothingScreen() {
       return
     }
 
-    const newItem = {
-      id: `item-${Date.now()}`,
-      name,
-      category,
-      imageUrl: imagePreview,
-      tags: selectedTags
-    }
+    // const newItem = {
+    //   id: `item-${Date.now()}`,
+    //   name,
+    //   category,
+    //   imageUrl: imagePreview,
+    //   tags: selectedTags
+    // }
 
     trackEvent('capsule', 'clothing_item_added', { 
       category, 

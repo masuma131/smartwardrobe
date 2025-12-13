@@ -68,13 +68,13 @@ export default function AddClothingScreen() {
   }
 
   const handleSave = () => {
-    const newItem = {
-      id: `item-${Date.now()}`,
-      name,
-      category,
-      imageUrl: imagePreview,
-      tags: selectedTags
-    }
+    // const newItem = {
+    //   id: `item-${Date.now()}`,
+    //   name,
+    //   category,
+    //   imageUrl: imagePreview,
+    //   tags: selectedTags
+    // }
 
     trackEvent('swipe', 'clothing_item_added', { 
       category, 

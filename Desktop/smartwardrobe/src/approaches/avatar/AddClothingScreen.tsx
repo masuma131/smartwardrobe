@@ -74,13 +74,13 @@ export default function AddClothingScreen() {
     }
 
     // In a real app, this would save to backend
-    const newItem = {
-      id: `item-${Date.now()}`,
-      name,
-      category,
-      imageUrl: imagePreview,
-      tags: selectedTags
-    }
+    // const newItem = {
+    //   id: `item-${Date.now()}`,
+    //   name,
+    //   category,
+    //   imageUrl: imagePreview,
+    //   tags: selectedTags
+    // }
 
     trackEvent('avatar', 'clothing_item_added', { 
       category, 

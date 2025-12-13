@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft, RotateCcw, Heart, Bookmark } from 'lucide-react'
+import { ArrowLeft, RotateCcw, Bookmark } from 'lucide-react'
 import { saveOutfit } from '../../lib/saved-outfits'
 import { trackEvent } from '../../lib/analytics'
 import type { ClothingItem, Outfit } from '../../lib/types'

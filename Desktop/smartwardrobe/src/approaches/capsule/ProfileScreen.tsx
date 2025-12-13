@@ -149,7 +149,7 @@ export default function ProfileScreen() {
         overflowY: 'auto',
         padding: '0 16px 100px'
       }}>
-        {settingsSections.map((section, sectionIndex) => (
+        {settingsSections.map((section) => (
           <div key={section.title} style={{ marginBottom: '24px' }}>
             <p style={{
               fontSize: '13px',
